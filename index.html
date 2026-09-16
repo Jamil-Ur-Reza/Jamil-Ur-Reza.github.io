@@ -1,37 +1,1628 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lens="industry">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      background-color: #f4f4f9;
-      margin: 0;
-    }
-    /* The Animation */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 1s ease-out forwards;
-    }
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamil Ur Reza | Applied AI Engineer and Researcher, AI in Healthcare</title>
+<meta name="description" content="Jamil Ur Reza is an applied AI engineer and researcher in Victoria, BC, building transparent, human-in-the-loop agentic AI for healthcare: clinical decision support, evidence-grounded medical RAG and glioma imaging.">
+<meta name="author" content="Jamil Ur Reza">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Jamil Ur Reza | Applied AI Engineer and Researcher">
+<meta property="og:description" content="Agentic AI for healthcare that shows its work: clinical decision support, evidence-grounded RAG and glioma imaging.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#E2E5E1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F2426" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232F3A38'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23CBD1CC' stroke-opacity='.5' stroke-width='3'/%3E%3Crect x='18' y='41.8' width='8' height='8' rx='1.5' transform='rotate(45 22 45.8)' fill='%23C98A89'/%3E%3Ccircle cx='32' cy='15' r='5' fill='%238EA9BB'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@300..700&amp;display=swap">
+<script>
+  /* Runs before paint: enables motion styles and applies ?view=academia links */
+  (function () {
+    var d = document.documentElement;
+    d.className += ' js';
+    try {
+      var v = new URLSearchParams(window.location.search).get('view');
+      if (v === 'academia' || v === 'academic' || v === 'research') d.setAttribute('data-lens', 'academia');
+    } catch (e) {}
+  })();
+</script>
+<style>
+/* ==========================================================================
+   Tokens
+   Light "lightbox" palette: muted versions of glioma segmentation label
+   colours (edema sage, enhancing mustard, core rose) on mineral grey.
+   Dark "reading room" palette mirrors it for dim rooms.
+   ========================================================================== */
+:root {
+  --paper: #E2E5E1;
+  --pane: #D6DBD7;
+  --ink: #2F3A38;
+  --ink-soft: #56615E;
+  --ink-faint: #8B9491;
+  --rule: rgba(47, 58, 56, .15);
+  --rule-strong: rgba(47, 58, 56, .32);
+  --sage: #7F9676;
+  --sage-ink: #4F6A4A;
+  --mustard: #C2A55A;
+  --mustard-ink: #7A6425;
+  --rose: #B06E6E;
+  --rose-ink: #8A4A4E;
+  --steel: #486579;
+  --on-ink: #E9ECE8;
+  --grain: .05;
+
+  --display: "Literata", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.22, .7, .18, 1);
+  --wrap: 1240px;
+  --gutter: clamp(20px, 4.6vw, 56px);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1F2426;
+    --pane: #282E30;
+    --ink: #CBD1CC;
+    --ink-soft: #9AA29D;
+    --ink-faint: #6C7572;
+    --rule: rgba(203, 209, 204, .13);
+    --rule-strong: rgba(203, 209, 204, .28);
+    --sage: #8FA886;
+    --sage-ink: #A3BC99;
+    --mustard: #CDB06A;
+    --mustard-ink: #D8BE7C;
+    --rose: #C98A89;
+    --rose-ink: #D9A3A2;
+    --steel: #8EA9BB;
+    --on-ink: #1F2426;
+    --grain: .07;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #1F2426;
+  --pane: #282E30;
+  --ink: #CBD1CC;
+  --ink-soft: #9AA29D;
+  --ink-faint: #6C7572;
+  --rule: rgba(203, 209, 204, .13);
+  --rule-strong: rgba(203, 209, 204, .28);
+  --sage: #8FA886;
+  --sage-ink: #A3BC99;
+  --mustard: #CDB06A;
+  --mustard-ink: #D8BE7C;
+  --rose: #C98A89;
+  --rose-ink: #D9A3A2;
+  --steel: #8EA9BB;
+  --on-ink: #1F2426;
+  --grain: .07;
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Matte finish: a faint, fixed noise layer */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .47 0 0 0 0 .46 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[hidden] { display: none !important; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+p, h1, h2, h3, figure, dl, dd { margin: 0; }
+h1, h2, h3 { font-size: inherit; font-weight: inherit; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
+svg { display: block; }
+:focus-visible { outline: 2px solid var(--steel); outline-offset: 3px; }
+::selection { background: color-mix(in srgb, var(--mustard) 42%, transparent); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.skip {
+  position: fixed; left: 16px; top: -80px; z-index: 120;
+  padding: 10px 16px; border-radius: 10px;
+  background: var(--ink); color: var(--on-ink); text-decoration: none;
+  transition: top .2s;
+}
+.skip:focus { top: 14px; }
+
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Buttons and links */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 22px; border-radius: 999px;
+  font-size: 1rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap;
+  transition: background-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.btn-solid { background: var(--ink); color: var(--on-ink); }
+.btn-solid:hover { background: color-mix(in srgb, var(--ink) 84%, var(--steel)); }
+.btn-quiet { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule-strong); }
+.btn-quiet:hover { box-shadow: inset 0 0 0 1.5px var(--ink-soft); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.btn.is-done { color: var(--sage-ink); box-shadow: inset 0 0 0 1.5px var(--sage-ink); }
+
+.text-link {
+  color: var(--ink); font-weight: 600;
+  text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: .25em;
+  transition: text-decoration-color .25s;
+}
+.text-link:hover { text-decoration-color: currentColor; }
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  transition: background-color .4s var(--ease), box-shadow .4s var(--ease);
+}
+.nav.is-scrolled, .nav.is-open {
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--rule);
+}
+/* Open menu: solid surfaces, no nested backdrop blur (breaks the dropdown in Chromium) */
+.nav.is-open { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.nav-inner { display: flex; align-items: center; gap: 12px; height: 68px; }
+
+.brand {
+  display: inline-flex; align-items: center; gap: 10px; margin-right: auto;
+  font-family: var(--display); font-size: 1.125rem; font-weight: 500; letter-spacing: -.01em;
+  text-decoration: none; white-space: nowrap; border-radius: 6px;
+}
+.brand-loop { width: 26px; height: 26px; flex: none; overflow: visible; }
+.brand-loop .track { fill: none; stroke: var(--rule-strong); stroke-width: 1.6; }
+.brand-loop .done { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 0 100; }
+.brand-loop .dot { fill: var(--steel); }
+
+.nav-menu { position: relative; }
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-links a {
+  display: block; padding: 8px 12px; border-radius: 8px;
+  font-size: .9375rem; color: var(--ink-soft); text-decoration: none;
+  transition: color .25s var(--ease);
+}
+.nav-links a:hover, .nav-links a[aria-current="location"] { color: var(--ink); }
+.nav-marker {
+  position: absolute; left: 0; bottom: 1px; width: 24px; height: 2px; border-radius: 2px;
+  background: var(--ink); opacity: 0;
+  transition: transform .55s var(--ease), width .55s var(--ease), opacity .3s var(--ease);
+}
+
+.theme-btn {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  color: var(--ink-soft); transition: color .25s, background-color .25s;
+}
+.theme-btn:hover { color: var(--ink); background: var(--pane); }
+.theme-btn svg { transition: transform .7s var(--ease); }
+.theme-btn.is-dark svg { transform: rotate(180deg); }
+
+.menu-btn {
+  display: none; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px;
+  font-size: .9375rem; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--rule-strong);
+}
+
+@media (max-width: 900px) {
+  .menu-btn { display: inline-flex; }
+  .nav-menu {
+    position: absolute; top: 68px; left: 0; right: 0;
+    padding: 4px var(--gutter) 20px;
+    background: var(--paper);
+    box-shadow: 0 1px 0 var(--rule), 0 18px 40px -24px rgba(0, 0, 0, .35);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity .3s var(--ease), transform .4s var(--ease), visibility 0s linear .4s;
+  }
+  .nav.is-open .nav-menu {
+    opacity: 1; visibility: visible; transform: none;
+    transition: opacity .3s var(--ease), transform .4s var(--ease), visibility 0s;
+  }
+  .nav-links { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav-links a { padding: 14px 2px; font-size: 1.125rem; border-radius: 0; border-bottom: 1px solid var(--rule); }
+  .nav-marker { display: none; }
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  position: relative; display: flex; align-items: center;
+  min-height: 100vh; min-height: 100svh;
+  padding: 108px 0 64px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.55rem, 5vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -.028em;
+}
+.hero-name { display: block; }
+.hero-title .swap > span { text-wrap: balance; }
+
+.hero-lede {
+  margin-top: 26px; max-width: 35rem;
+  font-size: 1.1875rem; line-height: 1.6; color: var(--ink-soft);
+}
+
+/* Lens swapping: both versions share one grid cell, so height never jumps */
+.swap { display: grid; }
+.swap > [data-lens] {
+  grid-area: 1 / 1;
+  transition: opacity .5s var(--ease) .1s, transform .7s var(--ease) .1s, filter .5s var(--ease) .1s, visibility 0s linear 0s;
+}
+html[data-lens="industry"] .swap > [data-lens="academia"],
+html[data-lens="academia"] .swap > [data-lens="industry"] {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(.4em); filter: blur(8px);
+  transition: opacity .28s var(--ease), transform .35s var(--ease), filter .28s var(--ease), visibility 0s linear .35s;
+}
+
+.lens { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 32px; }
+.lens-label { font-size: .9375rem; color: var(--ink-soft); }
+.lens-track {
+  position: relative; display: inline-grid; grid-template-columns: 1fr 1fr;
+  padding: 4px; border-radius: 999px; background: var(--pane);
+}
+.lens-track button {
+  position: relative; z-index: 1; padding: 8px 18px; border-radius: 999px;
+  font-size: .9375rem; font-weight: 600; color: var(--ink-soft);
+  transition: color .35s var(--ease);
+}
+.lens-track button[aria-checked="true"] { color: var(--on-ink); }
+.lens-thumb {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px);
+  border-radius: 999px; background: var(--ink);
+  transition: transform .55s var(--ease);
+}
+html[data-lens="academia"] .lens-thumb { transform: translateX(100%); }
+
+.actions { margin-top: 22px; }
+.action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.action-row .text-link { margin-left: 6px; }
+
+/* ---------- The loop ---------- */
+.loop {
+  container: loop / inline-size;
+  position: relative; width: 100%; max-width: 640px; justify-self: center;
+}
+.loop-stage { position: relative; aspect-ratio: 640 / 580; }
+.loop-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.ring { fill: none; stroke: var(--rule-strong); stroke-width: 1.6; }
+.chev { fill: none; stroke: var(--ink-faint); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.station { cursor: pointer; transform-box: fill-box; transform-origin: center; }
+.station .hit { fill: transparent; }
+.st { fill: var(--paper); stroke: var(--ink-soft); stroke-width: 1.6; transition: fill .4s var(--ease), stroke .4s var(--ease); }
+.st-pulse { fill: none; stroke: var(--ink-soft); stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.station.is-active .st { fill: var(--ink); stroke: var(--ink); }
+.gate .st { stroke: var(--rose); stroke-width: 1.9; }
+.gate .st-pulse { stroke: var(--rose); }
+.gate.is-busy .st { fill: color-mix(in srgb, var(--rose) 30%, var(--paper)); }
+.gate.is-active .st { fill: var(--rose); stroke: var(--rose); }
+.check {
+  fill: none; stroke: var(--sage-ink); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 30; stroke-dashoffset: 30; opacity: 0;
+}
+.gate.is-active .check { stroke: var(--paper); }
+.tk { fill: var(--steel); }
+.tk-halo { fill: var(--steel); opacity: .16; }
+
+.stage-label {
+  position: absolute;
+  left: calc((var(--x) + 20) / 640 * 100%);
+  top: calc((var(--y) - 10) / 580 * 100%);
+  transform: translate(-50%, -50%);
+  padding: .38em .8em; border-radius: 999px;
+  font-size: 14px;
+  font-size: clamp(12px, 2.6cqi, 16px);
+  font-weight: 600; line-height: 1.15; color: var(--ink-soft); white-space: nowrap;
+  transition: color .3s var(--ease), background-color .3s var(--ease);
+}
+.stage-label:hover { color: var(--ink); background: var(--pane); }
+.stage-label[aria-pressed="true"] { color: var(--on-ink); background: var(--ink); }
+.stage-label[data-stage="review"] { color: var(--rose-ink); }
+.stage-label[data-stage="review"][aria-pressed="true"] { color: var(--on-ink); background: var(--rose-ink); }
+
+.loop-caption {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 44%; text-align: center;
+}
+.cap-body { transition: opacity .22s var(--ease), transform .3s var(--ease); }
+.cap-body.is-changing { opacity: 0; transform: translateY(5px); }
+.cap-title {
+  font-family: var(--display);
+  font-size: 20px;
+  font-size: clamp(17px, 3.5cqi, 23px);
+  line-height: 1.2; letter-spacing: -.012em; text-wrap: balance;
+}
+.cap-text {
+  margin-top: .55em; color: var(--ink-soft);
+  font-size: 14px;
+  font-size: clamp(13px, 2.35cqi, 15px);
+  line-height: 1.5;
+}
+.cap-ref {
+  margin-top: .75em; color: var(--ink-soft);
+  font-size: 13px;
+  font-size: clamp(12px, 2.1cqi, 13.5px);
+  line-height: 1.45;
+}
+.cap-ref i { color: var(--ink); }
+
+@container loop (max-width: 470px) {
+  .stage-label { padding: .85em 1em; }
+  .loop-caption { position: static; transform: none; width: auto; margin-top: 6px; padding: 0 4px; text-align: left; }
+  .cap-title { font-size: 19px; }
+  .cap-text { font-size: 15px; }
+  .cap-ref { font-size: 13.5px; }
+}
+
+@media (max-width: 960px) {
+  .hero { min-height: 0; padding-top: 112px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .loop { max-width: 560px; }
+}
+
+/* ==========================================================================
+   Page-load sequence (the one orchestrated moment)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .js .enter { opacity: 0; transform: translateY(12px); animation: enter .9s var(--ease) forwards; animation-delay: var(--delay, 0ms); }
+  .js .hero-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .1em 0 .16em; margin: -.1em 0 -.16em; }
+  .js .hero-title .w > span { display: inline-block; transform: translateY(112%); animation: rise 1s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 60ms + 60ms); }
+  .js .ring { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 1.7s var(--ease) .2s forwards; }
+  .js .station { opacity: 0; animation: pop .7s var(--ease) forwards; animation-delay: var(--d, 0s); }
+  .js .stage-label { opacity: 0; animation: fade .7s var(--ease) forwards; animation-delay: var(--d, 0s); }
+  .js .chevrons { opacity: 0; animation: fade .8s var(--ease) 1.3s forwards; }
+  .js .tokens { opacity: 0; animation: fade .9s var(--ease) 1.6s forwards; }
+  .js .loop-caption { opacity: 0; animation: fade .9s var(--ease) 1.15s forwards; }
+}
+@keyframes enter { to { opacity: 1; transform: none; } }
+@keyframes rise { to { transform: none; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes fade { to { opacity: 1; } }
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+.section { padding: clamp(76px, 10vw, 132px) 0; border-top: 1px solid var(--rule); }
+.sec-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr);
+  gap: clamp(28px, 5vw, 80px);
+}
+.sec-head { align-self: start; position: sticky; top: 104px; }
+.sec-title { font-family: var(--display); font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.08; letter-spacing: -.022em; }
+.sec-desc { margin-top: 14px; max-width: 21rem; color: var(--ink-soft); }
+.sec-link { display: inline-block; margin-top: 14px; }
+
+@media (max-width: 880px) {
+  .sec-grid { grid-template-columns: minmax(0, 1fr); }
+  .sec-head { position: static; }
+}
+
+/* ---------- Selected work ---------- */
+.threads { display: grid; gap: clamp(40px, 5vw, 60px); }
+.thread {
+  display: grid;
+  grid-template-columns: clamp(150px, 18vw, 210px) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 36px);
+  align-items: start;
+}
+.thread-art { border-radius: 16px; background: var(--pane); aspect-ratio: 180 / 132; overflow: hidden; }
+.thread-art svg { width: 100%; height: 100%; }
+.thread-title { font-family: var(--display); font-size: clamp(1.3rem, 1.9vw, 1.6rem); line-height: 1.2; letter-spacing: -.012em; }
+.thread-text { margin-top: 10px; max-width: 38rem; color: var(--ink-soft); }
+.thread-papers { margin-top: 12px; font-size: .9375rem; }
+.thread-papers a {
+  color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: .25em;
+  transition: text-decoration-color .25s;
+}
+.thread-papers a:hover { text-decoration-color: currentColor; }
+
+@media (max-width: 560px) {
+  .thread { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .thread-art { width: 180px; }
+}
+
+/* Glyph drawing classes */
+.gl-line { fill: none; stroke: var(--ink-faint); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.gl-dash { stroke-dasharray: 3 4; }
+.gl-steel { fill: var(--steel); }
+.gl-mustard { fill: var(--mustard); }
+.gl-rose { fill: var(--rose); }
+.gl-sage { fill: var(--sage); }
+.gl-sage-soft { fill: var(--sage); opacity: .4; }
+.gl-sage-line { fill: none; stroke: var(--sage); stroke-width: 1.6; }
+.gl-rose-line { fill: none; stroke: var(--rose); stroke-width: 3.5; stroke-linecap: round; }
+.gl-mustard-line { fill: none; stroke: var(--mustard); stroke-width: 3; stroke-linecap: round; }
+.gl-mustard-ring { fill: none; stroke: var(--mustard); stroke-width: 3.2; }
+.gl-open { fill: var(--paper); stroke: var(--ink-faint); stroke-width: 1.5; }
+.gl-open-steel { fill: var(--paper); stroke: var(--steel); stroke-width: 1.5; }
+.gl-halo { fill: none; stroke: var(--steel); stroke-width: 1.2; stroke-dasharray: 2 4; opacity: .6; }
+.gl-bar { fill: var(--ink-faint); opacity: .6; }
+
+/* ---------- Publications ---------- */
+.pub-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(28px, 4vw, 40px); }
+.pub-filter button {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 0 16px; border-radius: 999px;
+  font-size: .9375rem; font-weight: 600; color: var(--ink-soft);
+  box-shadow: inset 0 0 0 1.5px var(--rule-strong);
+  transition: background-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.pub-filter button:hover { color: var(--ink); }
+.pub-filter button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.pub-filter .count { font-size: .8125rem; font-weight: 400; opacity: .75; font-variant-numeric: tabular-nums; }
+
+.pub-group + .pub-group { margin-top: clamp(40px, 5vw, 56px); }
+.pub-group-title {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  font-family: var(--display); font-size: 1.3rem; letter-spacing: -.01em;
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dot-sage { background: var(--sage); }
+.dot-mustard { background: var(--mustard); }
+.dot-steel { background: var(--steel); }
+
+.pub {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px;
+  padding: 20px 0; border-top: 1px solid var(--rule);
+}
+.pub > p { grid-column: 1; }
+.pub > .pub-roles {
+  grid-column: 2; grid-row: 1 / span 3;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-top: 3px;
+}
+.pub-title { font-family: var(--display); font-size: 1.125rem; line-height: 1.38; letter-spacing: -.005em; max-width: 40rem; }
+.pub-authors { margin-top: 6px; font-size: .9375rem; color: var(--ink-soft); }
+.pub-authors b { color: var(--ink); font-weight: 700; }
+.pub-venue { margin-top: 2px; font-size: .9375rem; color: var(--ink-soft); max-width: 40rem; }
+.pub-role {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  background: var(--pane); color: var(--ink);
+  font-size: .8125rem; line-height: 1.5; white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .pub { grid-template-columns: minmax(0, 1fr); }
+  .pub > .pub-roles { grid-column: 1; grid-row: auto; flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 10px; padding-top: 0; }
+}
+
+/* ---------- Experience and education ---------- */
+.jobs { display: grid; gap: clamp(36px, 4.5vw, 52px); }
+.job { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: clamp(12px, 3vw, 32px); }
+.job-when { padding-top: .3rem; font-size: .9375rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.job-role { font-family: var(--display); font-size: clamp(1.25rem, 1.8vw, 1.45rem); line-height: 1.25; letter-spacing: -.01em; }
+.job-org { margin-top: 4px; color: var(--ink-soft); }
+.job-note { margin-top: 2px; font-size: .9375rem; color: var(--ink-soft); }
+.job-points { display: grid; gap: 8px; margin-top: 14px; }
+.job-points li { position: relative; max-width: 40rem; padding-left: 20px; }
+.job-points li::before {
+  content: ""; position: absolute; left: 0; top: .8em;
+  width: 8px; height: 1.5px; background: var(--ink-faint);
+}
+
+@media (max-width: 640px) {
+  .job { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .job-when { padding-top: 0; }
+}
+
+/* ---------- Toolkit ---------- */
+.kit-row {
+  display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
+  gap: clamp(12px, 3vw, 32px); padding: 18px 0; border-top: 1px solid var(--rule);
+}
+.kit-row:last-child { border-bottom: 1px solid var(--rule); }
+.kit-row dt { font-weight: 700; }
+.kit-row dd { color: var(--ink-soft); }
+
+@media (max-width: 640px) {
+  .kit-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+/* ---------- Contact and footer ---------- */
+.contact { background: var(--pane); padding: clamp(84px, 11vw, 148px) 0; }
+.contact-grid {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px); align-items: end;
+}
+.contact-title {
+  font-family: var(--display); font-size: clamp(2.3rem, 4.6vw, 4rem);
+  line-height: 1.04; letter-spacing: -.026em; text-wrap: balance;
+}
+.contact-lede { max-width: 30rem; color: var(--ink-soft); }
+.contact-email {
+  display: inline-block; margin-top: 18px;
+  font-family: var(--display); font-size: clamp(1.2rem, 2.1vw, 1.55rem); letter-spacing: -.01em;
+  text-decoration: underline; text-decoration-color: var(--rule-strong); text-decoration-thickness: 1.5px; text-underline-offset: .22em;
+  overflow-wrap: anywhere; transition: text-decoration-color .25s;
+}
+.contact-email:hover { text-decoration-color: currentColor; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.contact-place { margin-top: 22px; font-size: .9375rem; color: var(--ink-soft); }
+
+@media (max-width: 880px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+
+.footer { padding: 28px 0 36px; font-size: .9375rem; color: var(--ink-soft); }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* Theme switch: circular reveal from the button */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ==========================================================================
+   Reduced motion and print
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+@media print {
+  body::after, .nav, .loop, .lens, .actions, .pub-filter, .skip, .footer a { display: none !important; }
+  :root { --paper: #fff; --pane: #eee; --ink: #111; --ink-soft: #333; }
+  .hero { min-height: 0; padding: 0 0 24px; }
+  .hero-grid, .sec-grid, .contact-grid { display: block; }
+  .section { padding: 24px 0; }
+  .sec-head { position: static; margin-bottom: 12px; }
+  .pub, .job, .thread { break-inside: avoid; }
+  .contact { background: none; padding: 24px 0; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Jamil Ur Reza",
+  "jobTitle": "Research Lab Manager",
+  "description": "Applied AI engineer and researcher building transparent, human-in-the-loop agentic AI for healthcare.",
+  "email": "mailto:jamil.ur.reza.gg@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Victoria", "addressRegion": "BC", "addressCountry": "CA" },
+  "worksFor": { "@type": "CollegeOrUniversity", "name": "Thompson Rivers University" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Thompson Rivers University" },
+    { "@type": "CollegeOrUniversity", "name": "BRAC University" }
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/jamil-ur-reza",
+    "https://scholar.google.com/citations?user=E_U_rZkAAAAJ"
+  ],
+  "knowsAbout": ["Agentic AI", "Multi-agent systems", "Clinical decision support", "Medical imaging", "Retrieval-augmented generation", "Machine learning", "Data science"]
+}
+</script>
 </head>
 <body>
-  <div class="fade-in">
-    <h1>Welcome to my site.</h1>
-    <p>Resume loading...</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-loop" viewBox="0 0 26 26" aria-hidden="true" focusable="false">
+        <circle class="track" cx="13" cy="13" r="9"/>
+        <circle class="done" cx="13" cy="13" r="9" pathLength="100" transform="rotate(-90 13 13)"/>
+        <circle class="dot" cx="13" cy="4" r="2.6"/>
+      </svg>
+      <span>Jamil Ur Reza</span>
+    </a>
+    <nav class="nav-menu" id="site-menu" aria-label="Sections">
+      <ul class="nav-links">
+        <li data-for="work"><a href="#work">Work</a></li>
+        <li data-for="experience"><a href="#experience">Experience</a></li>
+        <li data-for="publications"><a href="#publications">Publications</a></li>
+        <li data-for="toolkit"><a href="#toolkit">Toolkit</a></li>
+        <li data-for="education"><a href="#education">Education</a></li>
+        <li data-for="contact"><a href="#contact">Contact</a></li>
+      </ul>
+      <span class="nav-marker" aria-hidden="true"></span>
+    </nav>
+    <button class="theme-btn" type="button" aria-label="Switch to dark theme">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+    </button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-label">Menu</span></button>
   </div>
+</header>
+
+<main id="main">
+
+<!-- ======================= Hero ======================= -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="hero-title" id="hero-title">
+        <span class="hero-name">Jamil Ur Reza</span>
+        <span class="swap">
+          <span data-lens="industry">builds AI agents that show their work.</span>
+          <span data-lens="academia">researches how AI agents earn a clinician’s trust.</span>
+        </span>
+      </h1>
+
+      <div class="hero-lede swap enter" style="--delay:420ms">
+        <p data-lens="industry">Applied AI engineer with an MSc in Data Science. I build multi-agent pipelines, retrieval-augmented generation and ML models end to end, with guardrails and human review built in, mostly for healthcare.</p>
+        <p data-lens="academia">Research lab manager in Dr. Yasin Mamatjan’s AI lab at Thompson Rivers University, working on agentic clinical decision support, medical RAG and glioma imaging. Eight peer-reviewed papers, four as first author.</p>
+      </div>
+
+      <div class="lens enter" style="--delay:540ms" role="radiogroup" aria-labelledby="lens-label">
+        <span class="lens-label" id="lens-label">Tailor this page for</span>
+        <span class="lens-track">
+          <span class="lens-thumb" aria-hidden="true"></span>
+          <button type="button" role="radio" aria-checked="true" data-lens-set="industry">Industry</button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-lens-set="academia">Academia</button>
+        </span>
+      </div>
+
+      <div class="actions swap enter" style="--delay:640ms">
+        <div class="action-row" data-lens="industry">
+          <a class="btn btn-solid" href="#work">See selected work</a>
+          <a class="btn btn-quiet" href="mailto:jamil.ur.reza.gg@gmail.com">Email me</a>
+          <!-- Appears automatically when a file named cv.pdf sits next to this page -->
+          <a class="text-link" href="cv.pdf" data-cv hidden>Download CV</a>
+        </div>
+        <div class="action-row" data-lens="academia">
+          <a class="btn btn-solid" href="#publications">See publications</a>
+          <a class="btn btn-quiet" href="https://scholar.google.com/citations?user=E_U_rZkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+          <a class="text-link" href="cv.pdf" data-cv hidden>Download CV</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="loop" aria-label="The loop behind my work: observe, orient, decide, review, act">
+      <div class="loop-stage">
+        <svg class="loop-svg" viewBox="-20 10 640 580" aria-hidden="true" focusable="false">
+          <circle class="ring" cx="300" cy="300" r="200" pathLength="1000" transform="rotate(-90 300 300)"/>
+          <g class="chevrons">
+            <path class="chev" transform="translate(417.6 138.2) rotate(36)" d="M-4 -6 L3 0 L-4 6"/>
+            <path class="chev" transform="translate(490.2 361.8) rotate(108)" d="M-4 -6 L3 0 L-4 6"/>
+            <path class="chev" transform="translate(300 500) rotate(180)" d="M-4 -6 L3 0 L-4 6"/>
+            <path class="chev" transform="translate(109.8 361.8) rotate(252)" d="M-4 -6 L3 0 L-4 6"/>
+            <path class="chev" transform="translate(182.4 138.2) rotate(324)" d="M-4 -6 L3 0 L-4 6"/>
+          </g>
+          <g class="tokens"></g>
+          <g class="stations">
+            <g class="station" data-stage="observe" style="--d:.3s">
+              <circle class="hit" cx="300" cy="100" r="32"/>
+              <circle class="st-pulse" cx="300" cy="100" r="17"/>
+              <circle class="st" cx="300" cy="100" r="17"/>
+            </g>
+            <g class="station" data-stage="orient" style="--d:.6s">
+              <circle class="hit" cx="490.2" cy="238.2" r="32"/>
+              <circle class="st-pulse" cx="490.2" cy="238.2" r="17"/>
+              <circle class="st" cx="490.2" cy="238.2" r="17"/>
+            </g>
+            <g class="station" data-stage="decide" style="--d:.9s">
+              <circle class="hit" cx="417.6" cy="461.8" r="32"/>
+              <circle class="st-pulse" cx="417.6" cy="461.8" r="17"/>
+              <circle class="st" cx="417.6" cy="461.8" r="17"/>
+            </g>
+            <g class="station gate" data-stage="review" style="--d:1.15s">
+              <circle class="hit" cx="182.4" cy="461.8" r="34"/>
+              <g transform="rotate(45 182.4 461.8)">
+                <rect class="st-pulse" x="168.4" y="447.8" width="28" height="28" rx="6"/>
+                <rect class="st" x="168.4" y="447.8" width="28" height="28" rx="6"/>
+              </g>
+              <path class="check" d="M175 462.3 l5 5 l10.5 -10.5"/>
+            </g>
+            <g class="station" data-stage="act" style="--d:1.4s">
+              <circle class="hit" cx="109.8" cy="238.2" r="32"/>
+              <circle class="st-pulse" cx="109.8" cy="238.2" r="17"/>
+              <circle class="st" cx="109.8" cy="238.2" r="17"/>
+            </g>
+          </g>
+        </svg>
+        <button class="stage-label" type="button" data-stage="observe" aria-pressed="false" aria-controls="loop-cap" style="--x:300;--y:50;--d:.4s">Observe</button>
+        <button class="stage-label" type="button" data-stage="orient" aria-pressed="false" aria-controls="loop-cap" style="--x:570;--y:238;--d:.7s">Orient</button>
+        <button class="stage-label" type="button" data-stage="decide" aria-pressed="false" aria-controls="loop-cap" style="--x:458;--y:516;--d:1s">Decide</button>
+        <button class="stage-label" type="button" data-stage="review" aria-pressed="false" aria-controls="loop-cap" style="--x:142;--y:516;--d:1.25s">Review</button>
+        <button class="stage-label" type="button" data-stage="act" aria-pressed="false" aria-controls="loop-cap" style="--x:30;--y:238;--d:1.5s">Act</button>
+      </div>
+      <figcaption class="loop-caption" id="loop-cap">
+        <div class="cap-body" aria-live="polite">
+          <p class="cap-title">Nothing acts without review</p>
+          <p class="cap-text">Work moves through five stages and waits at the gate for a person’s approval. Select a stage to see what happens there.</p>
+          <p class="cap-ref" hidden></p>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Sections are reordered by the Industry / Academia switch -->
+<div id="sections">
+
+<!-- ======================= Selected work ======================= -->
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <h2 class="sec-title" id="work-title">Selected work</h2>
+      <p class="sec-desc">Five research threads, each built as a working system and written up for peer review.</p>
+    </header>
+
+    <ul class="threads">
+      <li class="thread">
+        <div class="thread-art" aria-hidden="true">
+          <svg viewBox="0 0 180 132" focusable="false">
+            <path class="gl-line" d="M42 36 L100 66 M42 96 L100 66 M68 66 L100 66"/>
+            <path class="gl-line gl-dash" d="M110 66 H130"/>
+            <path class="gl-line" d="M112 57 H128 M112 75 H128"/>
+            <circle class="gl-steel" cx="42" cy="36" r="7"/>
+            <circle class="gl-steel" cx="42" cy="96" r="7"/>
+            <circle class="gl-steel" cx="68" cy="66" r="7"/>
+            <circle class="gl-mustard" cx="100" cy="66" r="8.5"/>
+            <circle class="gl-rose" cx="148" cy="55" r="8"/>
+            <path class="gl-rose-line" d="M135 84 C137 70 159 70 161 84"/>
+          </svg>
+        </div>
+        <div class="thread-body">
+          <h3 class="thread-title">Agentic clinical decision support</h3>
+          <p class="thread-text">Agent frameworks that assess clinical data and support decisions end to end, pairing multi-step reasoning with conversational guardrails and a human collaborator where it matters.</p>
+          <p class="thread-papers"><a href="#publications" data-topic-jump="agents">Papers at IEEE COMPSAC 2025 and Springer 2025, plus one under review as co-first author</a></p>
+        </div>
+      </li>
+
+      <li class="thread">
+        <div class="thread-art" aria-hidden="true">
+          <svg viewBox="0 0 180 132" focusable="false">
+            <path class="gl-line" d="M90 14 C130 14 156 38 156 68 C156 100 128 120 90 120 C52 120 24 100 24 68 C24 38 50 14 90 14 Z"/>
+            <path class="gl-line gl-dash" d="M90 20 C87 46 93 88 90 114"/>
+            <path class="gl-sage-soft" d="M112 40 C132 38 144 54 142 72 C140 90 124 98 110 96 C94 94 88 82 90 67 C92 52 100 41 112 40 Z"/>
+            <path class="gl-sage-line" d="M112 40 C132 38 144 54 142 72 C140 90 124 98 110 96 C94 94 88 82 90 67 C92 52 100 41 112 40 Z"/>
+            <path class="gl-mustard-ring" d="M115 55 C125 55 132 62 131 71 C130 81 122 86 114 85 C105 84 100 77 101 69 C102 61 107 55 115 55 Z"/>
+            <path class="gl-rose" d="M115 64 C120 64 124 68 123 72 C122 77 118 79 114 78 C110 77 107 74 108 70 C109 66 111 64 115 64 Z"/>
+          </svg>
+        </div>
+        <div class="thread-body">
+          <h3 class="thread-title">Glioma imaging and diagnosis</h3>
+          <p class="thread-text">Explainable glioma classification with structured physician oversight, ensemble segmentation of tumour subregions on preoperative MRI, and a neuro-symbolic vision-language pipeline that grounds findings in anatomy.</p>
+          <p class="thread-papers"><a href="#publications" data-topic-jump="imaging">Two papers at IEEE CIBCB 2026, and one submitted to MELBA</a></p>
+        </div>
+      </li>
+
+      <li class="thread">
+        <div class="thread-art" aria-hidden="true">
+          <svg viewBox="0 0 180 132" focusable="false">
+            <circle class="gl-halo" cx="90" cy="66" r="26"/>
+            <circle class="gl-halo" cx="90" cy="66" r="50"/>
+            <path class="gl-line" d="M90 66 L116 66 M90 66 L98 90.7 M90 66 L69 81.3 M90 66 L69 50.7 M90 66 L98 41.3 M116 66 L137 83.1 M98 90.7 L81.3 115.2 M69 81.3 L40.8 74.7 M69 50.7 L72.9 19 M98 41.3 L128.3 33.9"/>
+            <circle class="gl-open-steel" cx="137" cy="83.1" r="4.5"/>
+            <circle class="gl-open-steel" cx="81.3" cy="115.2" r="4.5"/>
+            <circle class="gl-open-steel" cx="40.8" cy="74.7" r="4.5"/>
+            <circle class="gl-open-steel" cx="72.9" cy="19" r="4.5"/>
+            <circle class="gl-open-steel" cx="128.3" cy="33.9" r="4.5"/>
+            <circle class="gl-steel" cx="116" cy="66" r="5"/>
+            <circle class="gl-steel" cx="98" cy="90.7" r="5"/>
+            <circle class="gl-steel" cx="69" cy="81.3" r="5"/>
+            <circle class="gl-steel" cx="69" cy="50.7" r="5"/>
+            <circle class="gl-steel" cx="98" cy="41.3" r="5"/>
+            <circle class="gl-mustard" cx="90" cy="66" r="7.5"/>
+          </svg>
+        </div>
+        <div class="thread-body">
+          <h3 class="thread-title">Evidence-grounded medical RAG</h3>
+          <p class="thread-text">Hybrid retrieval with graph-expansion search, so generated medical answers stay tied to evidence a clinician can trace.</p>
+          <p class="thread-papers"><a href="#publications" data-topic-jump="rag">Paper at IEEE CIBCB 2026</a></p>
+        </div>
+      </li>
+
+      <li class="thread">
+        <div class="thread-art" aria-hidden="true">
+          <svg viewBox="0 0 180 132" focusable="false">
+            <path class="gl-line" d="M46 46 H62 M82 46 H98 M118 46 H134"/>
+            <rect class="gl-open" x="26" y="36" width="20" height="20" rx="5"/>
+            <rect class="gl-open" x="62" y="36" width="20" height="20" rx="5"/>
+            <rect class="gl-sage" x="98" y="36" width="20" height="20" rx="5"/>
+            <rect class="gl-open" x="134" y="36" width="20" height="20" rx="5"/>
+            <circle class="gl-steel" cx="90" cy="46" r="4"/>
+            <path class="gl-line" d="M22 104 H158"/>
+            <rect class="gl-bar" x="26" y="92" width="4" height="10" rx="1"/>
+            <rect class="gl-bar" x="34" y="86" width="4" height="16" rx="1"/>
+            <rect class="gl-bar" x="42" y="94" width="4" height="8" rx="1"/>
+            <rect class="gl-bar" x="50" y="80" width="4" height="22" rx="1"/>
+            <rect class="gl-bar" x="58" y="89" width="4" height="13" rx="1"/>
+            <rect class="gl-bar" x="66" y="76" width="4" height="26" rx="1"/>
+            <rect class="gl-bar" x="74" y="91" width="4" height="11" rx="1"/>
+            <rect class="gl-bar" x="82" y="93" width="4" height="9" rx="1"/>
+            <rect class="gl-bar" x="90" y="84" width="4" height="18" rx="1"/>
+            <rect class="gl-mustard" x="98" y="72" width="4" height="30" rx="1"/>
+            <rect class="gl-bar" x="106" y="88" width="4" height="14" rx="1"/>
+            <rect class="gl-bar" x="114" y="92" width="4" height="10" rx="1"/>
+            <rect class="gl-bar" x="122" y="82" width="4" height="20" rx="1"/>
+            <rect class="gl-bar" x="130" y="90" width="4" height="12" rx="1"/>
+            <rect class="gl-bar" x="138" y="94" width="4" height="8" rx="1"/>
+            <rect class="gl-bar" x="146" y="87" width="4" height="15" rx="1"/>
+          </svg>
+        </div>
+        <div class="thread-body">
+          <h3 class="thread-title">Reliable multi-agent orchestration</h3>
+          <p class="thread-text">Deterministic constraints and granular telemetry that make multi-agent pipelines predictable, observable and easier to debug.</p>
+          <p class="thread-papers"><a href="#publications" data-topic-jump="agents">Paper at IEEE CIBCB 2026</a></p>
+        </div>
+      </li>
+
+      <li class="thread">
+        <div class="thread-art" aria-hidden="true">
+          <svg viewBox="0 0 180 132" focusable="false">
+            <rect class="gl-open" x="22" y="24" width="56" height="84" rx="6"/>
+            <path class="gl-line" d="M32 42 H68 M32 54 H60 M32 78 H56 M32 90 H62"/>
+            <path class="gl-mustard-line" d="M32 66 H66"/>
+            <path class="gl-line" d="M88 66 H106 M101 61 L106 66 L101 71"/>
+            <circle class="gl-open" cx="122" cy="44" r="6"/>
+            <circle class="gl-sage" cx="142" cy="44" r="6"/>
+            <circle class="gl-open" cx="162" cy="44" r="6"/>
+            <circle class="gl-sage" cx="122" cy="66" r="6"/>
+            <circle class="gl-open" cx="142" cy="66" r="6"/>
+            <circle class="gl-open" cx="162" cy="66" r="6"/>
+            <circle class="gl-open" cx="122" cy="88" r="6"/>
+            <circle class="gl-open" cx="142" cy="88" r="6"/>
+            <circle class="gl-sage" cx="162" cy="88" r="6"/>
+          </svg>
+        </div>
+        <div class="thread-body">
+          <h3 class="thread-title">Transparent AI for academic advising</h3>
+          <p class="thread-text">A deterministic pipeline that extracts skills from academic transcripts and recommends courses under explicit constraints, built to be reproducible.</p>
+          <p class="thread-papers"><a href="#publications" data-topic-jump="education">Papers at IDAP 2026 and AHTBE 2026, the second selected for oral presentation</a></p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= Experience ======================= -->
+<section class="section" id="experience" aria-labelledby="exp-title">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <h2 class="sec-title" id="exp-title">Experience</h2>
+    </header>
+
+    <ol class="jobs">
+      <li class="job">
+        <p class="job-when">Jun 2025 – present</p>
+        <div>
+          <h3 class="job-role">Research Lab Manager</h3>
+          <p class="job-org">Thompson Rivers University, Kamloops, BC</p>
+          <ul class="job-points">
+            <li>Run day-to-day operations of Dr. Yasin Mamatjan’s AI research lab across concurrent projects on agentic AI and clinical decision support.</li>
+            <li>Lead ablation studies, review manuscripts and co-author the lab’s papers.</li>
+            <li>Mentor graduate and undergraduate researchers and help prepare grant applications.</li>
+            <li>Manage the lab’s computing infrastructure, including network-attached storage.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job">
+        <p class="job-when">Dec 2024 – May 2025</p>
+        <div>
+          <h3 class="job-role">Graduate Research Assistant</h3>
+          <p class="job-org">Thompson Rivers University, Kamloops, BC</p>
+          <ul class="job-points">
+            <li>Designed agent-based pipelines for healthcare and industry, covering data ingestion, orchestration, inference and evaluation.</li>
+            <li>Worked with product stakeholders to turn requirements into deployable solutions.</li>
+            <li>Automated routine analyses and decision support in clinical and operational workflows, improving turnaround time and reliability.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job">
+        <p class="job-when">Jan – Apr 2024</p>
+        <div>
+          <h3 class="job-role">Graduate Teaching Assistant</h3>
+          <p class="job-org">Thompson Rivers University, Kamloops, BC</p>
+          <ul class="job-points">
+            <li>Led labs, marked assignments, lab exams and quizzes, and held office hours for Introduction to Python Programming and Database Systems I.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job">
+        <p class="job-when">Jun 2022 – Jul 2023</p>
+        <div>
+          <h3 class="job-role">Machine Learning Engineer</h3>
+          <p class="job-org">Abelling, Dhaka, Bangladesh</p>
+          <p class="job-note">Intern from June 2022, full time from September 2022</p>
+          <ul class="job-points">
+            <li>Worked with clients to define the data each project needed to reach its goals.</li>
+            <li>Cleaned and preprocessed data, then built models with a range of ML libraries and frameworks.</li>
+            <li>Validated results through systematic testing and statistical analysis.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= Publications ======================= -->
+<section class="section" id="publications" aria-labelledby="pubs-title">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <h2 class="sec-title" id="pubs-title">Publications</h2>
+      <p class="sec-desc">Two published, six accepted for 2026 and two under review.</p>
+      <a class="text-link sec-link" href="https://scholar.google.com/citations?user=E_U_rZkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a>
+    </header>
+
+    <div class="pubs">
+      <div class="pub-filter" role="group" aria-label="Filter publications by topic">
+        <button type="button" aria-pressed="true" data-topic="all">All<span class="count"><span class="sr-only">, </span>10</span></button>
+        <button type="button" aria-pressed="false" data-topic="agents">AI agents<span class="count"><span class="sr-only">, </span>4</span></button>
+        <button type="button" aria-pressed="false" data-topic="imaging">Medical imaging<span class="count"><span class="sr-only">, </span>3</span></button>
+        <button type="button" aria-pressed="false" data-topic="rag">Medical RAG<span class="count"><span class="sr-only">, </span>1</span></button>
+        <button type="button" aria-pressed="false" data-topic="education">Education<span class="count"><span class="sr-only">, </span>2</span></button>
+      </div>
+      <p class="sr-only" aria-live="polite" data-pub-status></p>
+
+      <section class="pub-group" aria-labelledby="g-published">
+        <h3 class="pub-group-title" id="g-published"><span class="dot dot-sage" aria-hidden="true"></span>Published</h3>
+        <ol>
+          <li class="pub" data-topic="agents">
+            <p class="pub-title">AI Agents for Clinical Data Assessment: Enhancing Decision-Making with Human-AI Collaboration</p>
+            <p class="pub-authors"><b>Jamil Ur Reza</b> and Y. Mamatjan</p>
+            <p class="pub-venue">Proc. 2025 IEEE 49th Annual Computers, Software, and Applications Conference (COMPSAC), pp. 2112–2117</p>
+            <p class="pub-roles"><span class="pub-role">First author</span></p>
+          </li>
+          <li class="pub" data-topic="agents">
+            <p class="pub-title">Human-Guided AI Agent Framework Utilizing Conversational Guardrails in Clinical Settings</p>
+            <p class="pub-authors"><b>Jamil Ur Reza</b> and Y. Mamatjan</p>
+            <p class="pub-venue">International Conference on Intelligent Systems and Computational Strategies in Engineering and Technology, Springer Nature Switzerland, 2025, pp. 89–105</p>
+            <p class="pub-roles"><span class="pub-role">First author</span></p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="pub-group" aria-labelledby="g-accepted">
+        <h3 class="pub-group-title" id="g-accepted"><span class="dot dot-mustard" aria-hidden="true"></span>Accepted for 2026</h3>
+        <ol>
+          <li class="pub" data-topic="imaging">
+            <p class="pub-title">Transparent AI-Assisted Glioma Classification with Explainability, Guardrails and Structured Physician Oversight</p>
+            <p class="pub-authors"><b>Jamil Ur Reza</b>, E. Maimaitijiang, N. Abulizi and Y. Mamatjan</p>
+            <p class="pub-venue">2026 IEEE Conference on Computational Intelligence in Bioinformatics and Computational Biology (CIBCB)</p>
+            <p class="pub-roles"><span class="pub-role">First author</span></p>
+          </li>
+          <li class="pub" data-topic="rag">
+            <p class="pub-title">Hybrid Medical RAG with Graph Expansion Search for Transparent and Evidence-Grounded Generation</p>
+            <p class="pub-authors"><b>Jamil Ur Reza</b>, S. Riaz and Y. Mamatjan</p>
+            <p class="pub-venue">2026 IEEE CIBCB</p>
+            <p class="pub-roles"><span class="pub-role">First author</span></p>
+          </li>
+          <li class="pub" data-topic="agents">
+            <p class="pub-title">Orchestrating Reliable Multi-Agent Pipelines via Deterministic Constraints and Granular Telemetry</p>
+            <p class="pub-authors">B. Young, <b>Jamil Ur Reza</b> and Y. Mamatjan</p>
+            <p class="pub-venue">2026 IEEE CIBCB</p>
+          </li>
+          <li class="pub" data-topic="imaging">
+            <p class="pub-title">Ensemble Deep Learning for High-Fidelity Segmentation of Diffuse Glioma Subregions on Preoperative MRI</p>
+            <p class="pub-authors">K. S. Tannee, <b>Jamil Ur Reza</b>, E. Maimaitijiang and Y. Mamatjan</p>
+            <p class="pub-venue">2026 IEEE CIBCB</p>
+          </li>
+          <li class="pub" data-topic="education">
+            <p class="pub-title">A Deterministic AI Pipeline for Skill Extraction and Constraint-Based Course Recommendation Using Academic Transcripts</p>
+            <p class="pub-authors">M. D. Shaikh, <b>Jamil Ur Reza</b> and Y. Mamatjan</p>
+            <p class="pub-venue">10th International Artificial Intelligence and Data Processing Symposium (IDAP’26), Malatya–İstanbul, Türkiye; to appear in IEEE Xplore</p>
+          </li>
+          <li class="pub" data-topic="education">
+            <p class="pub-title">Transparent and Reproducible Academic AI Advisor for Skill Mapping and Personalized Course Recommendation</p>
+            <p class="pub-authors">M. Shaikh, <b>Jamil Ur Reza</b>, G. Latif, M. Hanif and Y. Mamatjan</p>
+            <p class="pub-venue">2nd AHTBE 2026</p>
+            <p class="pub-roles"><span class="pub-role">Oral presentation</span></p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="pub-group" aria-labelledby="g-review">
+        <h3 class="pub-group-title" id="g-review"><span class="dot dot-steel" aria-hidden="true"></span>Under review</h3>
+        <ol>
+          <li class="pub" data-topic="agents">
+            <p class="pub-title">An Agentic OODA Framework for Transparent End-to-End Clinical Decision Support</p>
+            <p class="pub-authors">B. Young, <b>Jamil Ur Reza</b>, N. Abulizi and Y. Mamatjan</p>
+            <p class="pub-venue">Under review, 2026</p>
+            <p class="pub-roles"><span class="pub-role">Co-first author</span></p>
+          </li>
+          <li class="pub" data-topic="imaging">
+            <p class="pub-title">Anatomically Grounded Diffuse Glioma Characterization Using a Neuro-Symbolic Vision-Language Pipeline: A Retrospective Proof-of-Concept Study</p>
+            <p class="pub-authors"><b>Jamil Ur Reza</b></p>
+            <p class="pub-venue">Submitted to Machine Learning for Biomedical Imaging (MELBA), 2026</p>
+            <p class="pub-roles"><span class="pub-role">Sole author</span></p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Toolkit ======================= -->
+<section class="section" id="toolkit" aria-labelledby="kit-title">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <h2 class="sec-title" id="kit-title">Toolkit</h2>
+    </header>
+    <dl class="kit">
+      <div class="kit-row"><dt>Agentic AI and RAG</dt><dd>LangGraph, LangChain, AutoGen, CrewAI, custom multi-agent orchestration, retrieval-augmented generation</dd></div>
+      <div class="kit-row"><dt>LLMs and vision-language models</dt><dd>OpenAI GPT models, Llama, Mistral, MedGemma, LLaVA-Med</dd></div>
+      <div class="kit-row"><dt>Machine learning and data</dt><dd>PyTorch, Hugging Face Transformers, scikit-learn, pandas, NumPy, OpenCV, Matplotlib, Seaborn</dd></div>
+      <div class="kit-row"><dt>Languages</dt><dd>Python, R, Java</dd></div>
+      <div class="kit-row"><dt>Practices</dt><dd>Human-in-the-loop design, guardrails, explainability, telemetry, evaluation and ablation studies, statistical modelling</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ======================= Education ======================= -->
+<section class="section" id="education" aria-labelledby="edu-title">
+  <div class="wrap sec-grid">
+    <header class="sec-head">
+      <h2 class="sec-title" id="edu-title">Education</h2>
+    </header>
+    <ol class="jobs">
+      <li class="job">
+        <p class="job-when">2023 – 2025</p>
+        <div>
+          <h3 class="job-role">MSc in Data Science</h3>
+          <p class="job-org">Thompson Rivers University, Kamloops, BC</p>
+          <ul class="job-points">
+            <li>Graduate research assistant in AI for healthcare with Dr. Yasin Mamatjan, and teaching assistant for Python programming and database systems.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job">
+        <p class="job-when">2018 – 2022</p>
+        <div>
+          <h3 class="job-role">BSc in Computer Science and Engineering</h3>
+          <p class="job-org">BRAC University, Dhaka, Bangladesh</p>
+          <ul class="job-points">
+            <li>Graduated with distinction.</li>
+            <li>Vice Chancellor’s List for two consecutive semesters with a 4.0 GPA, and Dean’s List.</li>
+            <li>Thesis on classifying lung-nodule malignancy with ConvNeXt, toward earlier lung-cancer detection.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+</div><!-- /#sections -->
+
+<!-- ======================= Contact ======================= -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <h2 class="contact-title" id="contact-title">Working on AI where mistakes matter? Let’s talk.</h2>
+    <div class="contact-body">
+      <p class="contact-lede">I’m open to conversations about applied AI and data science roles, clinical AI collaborations and research.</p>
+      <a class="contact-email" href="mailto:jamil.ur.reza.gg@gmail.com">jamil.ur.reza.gg@gmail.com</a>
+      <div class="contact-actions">
+        <button class="btn btn-quiet" type="button" data-copy="jamil.ur.reza.gg@gmail.com"><span class="copy-label">Copy email</span></button>
+        <a class="btn btn-quiet" href="https://www.linkedin.com/in/jamil-ur-reza" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-quiet" href="https://scholar.google.com/citations?user=E_U_rZkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn btn-quiet" href="cv.pdf" data-cv hidden>Download CV</a>
+      </div>
+      <p class="contact-place">Based in Victoria, British Columbia</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© <span data-year>2026</span> Jamil Ur Reza</p>
+    <a class="text-link" href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const nav = document.getElementById('nav');
+  const navList = nav.querySelector('.nav-links');
+  const marker = nav.querySelector('.nav-marker');
+  let currentId = null;
+
+  /* ---------- Headline: wrap words so they can rise in on load ---------- */
+  function splitWords() {
+    const blocks = [document.querySelector('.hero-name'), ...document.querySelectorAll('.hero-title .swap > span')];
+    blocks.forEach((el, index) => {
+      if (!el) return;
+      let n = index === 0 ? 0 : 3; // predicate words continue after the three-word name
+      const words = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      words.forEach((word, k) => {
+        const outer = document.createElement('span');
+        outer.className = 'w';
+        const inner = document.createElement('span');
+        inner.textContent = word;
+        inner.style.setProperty('--i', n++);
+        outer.appendChild(inner);
+        el.appendChild(outer);
+        if (k < words.length - 1) el.appendChild(document.createTextNode(' '));
+      });
+    });
+  }
+
+  /* ---------- Navigation marker, scroll spy, progress loop ---------- */
+  function moveMarker() {
+    const link = currentId && navList.querySelector(`a[href="#${currentId}"]`);
+    if (!link || getComputedStyle(marker).display === 'none') {
+      marker.style.opacity = '0';
+      return;
+    }
+    marker.style.width = `${link.offsetWidth - 24}px`;
+    marker.style.transform = `translateX(${link.offsetLeft + 12}px)`;
+    marker.style.opacity = '1';
+  }
+
+  function initSpy() {
+    const setCurrent = (id) => {
+      if (id === currentId) return;
+      currentId = id;
+      navList.querySelectorAll('a').forEach((a) => {
+        if (a.getAttribute('href') === `#${id}`) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+      moveMarker();
+    };
+    const band = { rootMargin: '-40% 0px -55% 0px' };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setCurrent(e.target.id); });
+    }, band);
+    navList.querySelectorAll('a[href^="#"]').forEach((a) => {
+      const section = document.getElementById(a.getAttribute('href').slice(1));
+      if (section) io.observe(section);
+    });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) setCurrent(null); }, band)
+      .observe(document.getElementById('top'));
+    window.addEventListener('resize', moveMarker);
+    if (document.fonts) document.fonts.ready.then(moveMarker);
+  }
+
+  function initProgress() {
+    const done = nav.querySelector('.brand-loop .done');
+    const dot = nav.querySelector('.brand-loop .dot');
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const max = root.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      done.style.strokeDasharray = `${(p * 100).toFixed(2)} 100`;
+      const a = -Math.PI / 2 + p * Math.PI * 2;
+      dot.setAttribute('cx', (13 + 9 * Math.cos(a)).toFixed(2));
+      dot.setAttribute('cy', (13 + 9 * Math.sin(a)).toFixed(2));
+      nav.classList.toggle('is-scrolled', window.scrollY > 16);
+    };
+    window.addEventListener('scroll', () => {
+      if (!queued) { queued = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  function initMenu() {
+    const btn = nav.querySelector('.menu-btn');
+    const label = btn.querySelector('.menu-label');
+    const set = (open) => {
+      nav.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Close' : 'Menu';
+    };
+    btn.addEventListener('click', () => set(!nav.classList.contains('is-open')));
+    navList.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); btn.focus(); }
+    });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+  }
+
+  /* ---------- Industry / Academia lens ---------- */
+  const ORDER = {
+    industry: ['work', 'experience', 'publications', 'toolkit', 'education'],
+    academia: ['publications', 'work', 'experience', 'education', 'toolkit']
+  };
+
+  function initLens() {
+    const radios = [...document.querySelectorAll('[data-lens-set]')];
+    const holder = document.getElementById('sections');
+    const contactItem = navList.querySelector('[data-for="contact"]');
+
+    const apply = (lens, fromUser) => {
+      if (!ORDER[lens]) lens = 'industry';
+      root.setAttribute('data-lens', lens);
+      radios.forEach((r) => {
+        const on = r.dataset.lensSet === lens;
+        r.setAttribute('aria-checked', String(on));
+        r.tabIndex = on ? 0 : -1;
+      });
+      ORDER[lens].forEach((id) => {
+        const section = document.getElementById(id);
+        if (section) holder.appendChild(section);
+        const item = navList.querySelector(`[data-for="${id}"]`);
+        if (item) navList.insertBefore(item, contactItem);
+      });
+      if (fromUser) {
+        try {
+          const url = new URL(window.location.href);
+          if (lens === 'academia') url.searchParams.set('view', 'academia');
+          else url.searchParams.delete('view');
+          window.history.replaceState(null, '', url);
+        } catch (_) { /* sandboxed previews may block history */ }
+      }
+      requestAnimationFrame(moveMarker);
+    };
+
+    radios.forEach((r) => {
+      r.addEventListener('click', () => apply(r.dataset.lensSet, true));
+      r.addEventListener('keydown', (e) => {
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+        e.preventDefault();
+        const next = r.dataset.lensSet === 'industry' ? 'academia' : 'industry';
+        apply(next, true);
+        radios.find((x) => x.dataset.lensSet === next).focus();
+      });
+    });
+    apply(root.getAttribute('data-lens'), false);
+  }
+
+  /* ---------- The loop: work items travel clockwise and wait at the review gate ---------- */
+  function initLoop() {
+    const fig = document.querySelector('.loop');
+    if (!fig) return;
+    const svg = fig.querySelector('.loop-svg');
+    const NS = 'http://www.w3.org/2000/svg';
+    const C = 300;
+    const R = 200;
+    const TAU = Math.PI * 2;
+    const rad = (deg) => (deg * Math.PI) / 180;
+
+    const ANGLE = { observe: rad(-90), orient: rad(-18), decide: rad(54), review: rad(126), act: rad(198) };
+    const GATE = ANGLE.review;
+    const toGate = (a) => (((GATE - a) % TAU) + TAU) % TAU; // radians left before the gate
+    const STATION_D = {};
+    Object.keys(ANGLE).forEach((k) => { STATION_D[k] = toGate(ANGLE[k]); });
+
+    const stations = {};
+    svg.querySelectorAll('.station').forEach((s) => { stations[s.dataset.stage] = s; });
+    const gate = stations.review;
+    const check = gate.querySelector('.check');
+
+    const pulse = (stage) => {
+      if (reduce.matches) return;
+      stations[stage].querySelector('.st-pulse').animate(
+        [{ transform: 'scale(1)', opacity: 0.75 }, { transform: 'scale(2.3)', opacity: 0 }],
+        { duration: 1100, easing: 'cubic-bezier(.22,.7,.18,1)' }
+      );
+    };
+
+    const layer = svg.querySelector('.tokens');
+    const tokens = [30, 102, 174, 246, 318].map((deg) => {
+      const g = document.createElementNS(NS, 'g');
+      const halo = document.createElementNS(NS, 'circle');
+      halo.setAttribute('class', 'tk-halo');
+      halo.setAttribute('r', '11');
+      const core = document.createElementNS(NS, 'circle');
+      core.setAttribute('class', 'tk');
+      core.setAttribute('r', '5.5');
+      g.append(halo, core);
+      layer.appendChild(g);
+      return { g, d: rad(deg) };
+    });
+    const place = (t) => {
+      const a = GATE - t.d;
+      t.g.setAttribute('transform', `translate(${(C + R * Math.cos(a)).toFixed(2)} ${(C + R * Math.sin(a)).toFixed(2)})`);
+    };
+    tokens.forEach(place);
+
+    const SPEED = 0.4;     // radians per second
+    const GAP = rad(15);   // spacing kept in the queue
+    const HOLD = 2200;     // automatic approval after this many ms
+    let waited = 0;
+
+    function approve() {
+      const front = tokens.reduce((m, t) => (t.d < m.d ? t : m));
+      if (front.d > 1e-6) return false; // nothing is waiting
+      front.d = TAU - 1e-4;
+      waited = 0;
+      gate.classList.remove('is-busy');
+      if (!reduce.matches) {
+        check.animate(
+          [
+            { strokeDashoffset: 30, opacity: 1 },
+            { strokeDashoffset: 0, opacity: 1, offset: 0.4 },
+            { strokeDashoffset: 0, opacity: 1, offset: 0.75 },
+            { strokeDashoffset: 0, opacity: 0 }
+          ],
+          { duration: 1200, easing: 'ease-out' }
+        );
+        pulse('review');
+      }
+      return true;
+    }
+
+    function step(dt) {
+      tokens.sort((a, b) => a.d - b.d);
+      const move = (SPEED * dt) / 1000;
+      let prev = 0;
+      let waiting = false;
+      tokens.forEach((t, i) => {
+        const old = t.d;
+        let d = old - move;
+        if (i === 0) {
+          if (d <= 0) { d = 0; waiting = true; }
+        } else {
+          d = Math.min(TAU - 1e-4, Math.max(d, prev + GAP));
+        }
+        ['decide', 'orient', 'observe', 'act'].forEach((k) => {
+          if (old > STATION_D[k] && d <= STATION_D[k]) pulse(k);
+        });
+        t.d = d;
+        prev = d;
+        place(t);
+      });
+      if (waiting) {
+        gate.classList.add('is-busy');
+        waited += dt;
+        if (waited >= HOLD) approve();
+      }
+    }
+
+    let running = false;
+    let last = 0;
+    let inView = false;
+    const frame = (now) => {
+      if (!running) return;
+      const dt = last ? Math.min(now - last, 60) : 16;
+      last = now;
+      step(dt);
+      requestAnimationFrame(frame);
+    };
+    const start = () => {
+      if (running || reduce.matches || !inView || document.hidden) return;
+      running = true;
+      last = 0;
+      requestAnimationFrame(frame);
+    };
+    const stop = () => { running = false; };
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView) start(); else stop(); }).observe(fig);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    reduce.addEventListener('change', () => (reduce.matches ? stop() : start()));
+
+    /* Stage details */
+    const CAPS = {
+      intro: {
+        title: 'Nothing acts without review',
+        text: 'Work moves through five stages and waits at the gate for a person’s approval. Select a stage to see what happens there.'
+      },
+      observe: {
+        title: 'Observe and assess',
+        text: 'Agents take in clinical records, scans or transcripts and assess the data before anything relies on it.',
+        ref: 'From <i>AI Agents for Clinical Data Assessment</i>, IEEE COMPSAC 2025'
+      },
+      orient: {
+        title: 'Orient around evidence',
+        text: 'Hybrid retrieval with graph-expansion search grounds each answer in evidence you can trace.',
+        ref: 'From <i>Hybrid Medical RAG with Graph Expansion Search</i>, IEEE CIBCB 2026'
+      },
+      decide: {
+        title: 'Decide within constraints',
+        text: 'Agents reason under deterministic constraints and explain each step, so decisions can be inspected.',
+        ref: 'From <i>Orchestrating Reliable Multi-Agent Pipelines</i>, IEEE CIBCB 2026'
+      },
+      review: {
+        title: 'Review by a person',
+        text: 'Guardrails and structured oversight: the system proposes, and a person approves before anything is acted on.',
+        ref: 'From <i>Human-Guided AI Agent Framework</i>, Springer 2025'
+      },
+      act: {
+        title: 'Act and monitor',
+        text: 'Approved results reach clinical and operational workflows, and telemetry informs the next pass.',
+        ref: 'From <i>An Agentic OODA Framework for Clinical Decision Support</i>, under review'
+      }
+    };
+
+    const body = fig.querySelector('.cap-body');
+    const capTitle = body.querySelector('.cap-title');
+    const capText = body.querySelector('.cap-text');
+    const capRef = body.querySelector('.cap-ref');
+    const labels = [...fig.querySelectorAll('.stage-label')];
+    let active = null;
+    let swapTimer = 0;
+
+    function select(stage) {
+      if (stage === active) return;
+      active = stage;
+      labels.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.stage === stage)));
+      Object.keys(stations).forEach((k) => stations[k].classList.toggle('is-active', k === stage));
+      const c = CAPS[stage] || CAPS.intro;
+      const write = () => {
+        capTitle.textContent = c.title;
+        capText.textContent = c.text;
+        capRef.innerHTML = c.ref || '';
+        capRef.hidden = !c.ref;
+        body.classList.remove('is-changing');
+      };
+      clearTimeout(swapTimer);
+      if (reduce.matches) { write(); return; }
+      body.classList.add('is-changing');
+      swapTimer = setTimeout(write, 200);
+    }
+
+    labels.forEach((b) => b.addEventListener('click', () => {
+      select(b.dataset.stage);
+      if (b.dataset.stage === 'review') approve();
+    }));
+    Object.keys(stations).forEach((k) => stations[k].addEventListener('click', () => {
+      select(k);
+      if (k === 'review') approve();
+    }));
+  }
+
+  /* ---------- Publications filter ---------- */
+  function initPubs() {
+    const buttons = [...document.querySelectorAll('.pub-filter button')];
+    if (!buttons.length) return;
+    const items = [...document.querySelectorAll('.pub')];
+    const groups = [...document.querySelectorAll('.pub-group')];
+    const status = document.querySelector('[data-pub-status]');
+
+    const filter = (topic) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)));
+      let shown = 0;
+      items.forEach((li) => {
+        const match = topic === 'all' || li.dataset.topic === topic;
+        if (match) {
+          shown++;
+          if (li.hidden) {
+            li.hidden = false;
+            if (!reduce.matches) {
+              li.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+                { duration: 450, easing: 'cubic-bezier(.22,.7,.18,1)' });
+            }
+          }
+        } else {
+          li.hidden = true;
+        }
+      });
+      groups.forEach((g) => { g.hidden = !g.querySelector('.pub:not([hidden])'); });
+      if (status) {
+        status.textContent = topic === 'all' ? `Showing all ${shown} papers` : `Showing ${shown} of ${items.length} papers`;
+      }
+    };
+
+    buttons.forEach((b) => b.addEventListener('click', () => filter(b.dataset.topic)));
+    document.querySelectorAll('[data-topic-jump]').forEach((a) => {
+      a.addEventListener('click', () => filter(a.dataset.topicJump));
+    });
+  }
+
+  /* ---------- Copy email ---------- */
+  function initCopy() {
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      const label = btn.querySelector('.copy-label');
+      const idle = label.textContent;
+      let timer = 0;
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        } catch (_) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+            document.body.appendChild(ta);
+            ta.select();
+            ok = document.execCommand('copy');
+            ta.remove();
+          } catch (__) { ok = false; }
+        }
+        label.textContent = ok ? 'Email copied' : 'Couldn’t copy. Select the address above.';
+        btn.classList.toggle('is-done', ok);
+        clearTimeout(timer);
+        timer = setTimeout(() => { label.textContent = idle; btn.classList.remove('is-done'); }, 2400);
+      });
+    });
+  }
+
+  /* ---------- Theme ---------- */
+  function initTheme() {
+    const btn = document.querySelector('.theme-btn');
+    if (!btn) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches);
+    const sync = () => {
+      const dark = isDark();
+      btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.classList.toggle('is-dark', dark);
+    };
+    btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      const apply = () => {
+        root.dataset.theme = next;
+        metas.forEach((m) => m.setAttribute('content', next === 'dark' ? '#1F2426' : '#E2E5E1'));
+        sync();
+      };
+      if (!document.startViewTransition || reduce.matches) { apply(); return; }
+      const r = btn.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const transition = document.startViewTransition(apply);
+      transition.ready.then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 700, easing: 'cubic-bezier(.22,.7,.18,1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(() => {});
+    });
+    mq.addEventListener('change', sync);
+    sync();
+  }
+
+  /* ---------- Show "Download CV" only when cv.pdf is actually hosted ---------- */
+  function initCV() {
+    const links = document.querySelectorAll('[data-cv]');
+    if (!links.length || !/^https?:$/.test(window.location.protocol)) return;
+    fetch(links[0].getAttribute('href'), { method: 'HEAD', cache: 'no-store' })
+      .then((r) => {
+        const type = r.headers.get('content-type') || '';
+        if (r.ok && type.includes('pdf')) links.forEach((l) => { l.hidden = false; });
+      })
+      .catch(() => {});
+  }
+
+  document.querySelectorAll('[data-year]').forEach((n) => { n.textContent = String(new Date().getFullYear()); });
+
+  splitWords();
+  initLens();
+  initProgress();
+  initSpy();
+  initMenu();
+  initLoop();
+  initPubs();
+  initCopy();
+  initTheme();
+  initCV();
+})();
+</script>
 </body>
 </html>
